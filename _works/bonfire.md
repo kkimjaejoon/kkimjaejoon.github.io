@@ -12,4 +12,5 @@ videos:
   - https://youtu.be/7kwetpchVvw
 hidden: false
 ---
+
 This video captures the live session of musician CIFIKA’s third album [Bonfire], recorded at EQL Seongsu last November. Special attention was given to carefully plan and execute both filming and direction, vividly portraying the energy of the space and the artist’s performance.

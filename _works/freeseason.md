@@ -13,3 +13,6 @@ videos:
 stills: 5
 hidden: false
 ---
+
+Official Selections\
+\- New Talent Competition, 22nd Jecheon International Music & Film Festival (2026)
