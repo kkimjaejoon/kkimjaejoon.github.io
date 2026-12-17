@@ -11,7 +11,7 @@ sitemap: false
 
 > {{ site.description | normalize_whitespace | strip }}
 
-{{ site.author }} ({{ site.name_ko }}) is a {{ site.job_title | downcase }} based in {{ site.location }}. Documentary is the core of the work; he also directs music videos, live sessions and brand films. On most projects he works as a one-person crew: producer, director, director of photography (DP) and editor.
+{{ site.author }} ({{ site.name_ko }}) is a {{ site.job_title | downcase }} based in {{ site.location }}. Documentary is the core of the work; he also directs music videos, live sessions and brand films. On most projects he works as a one-man film crew: producer, director, director of photography (DP) and editor.
 
 김재준은 서울에서 활동하는 다큐멘터리 감독이자 필름메이커다. 다큐멘터리를 중심으로 뮤직비디오, 라이브 세션, 브랜드 필름을 연출하며, 대부분의 작품에서 제작·연출·촬영·편집을 혼자 맡는다.
 
