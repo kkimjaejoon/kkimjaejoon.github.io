@@ -91,3 +91,10 @@ jekyll serve
 ```
 
 → http://localhost:4000
+
+## 검색 노출 (SEO)
+
+- 제목·설명·구조화 데이터(JSON-LD)는 작품 파일과 `_config.yml`에서 자동으로 만들어진다 (`_includes/head.html`, `_includes/schema.html`).
+- `/llms.txt`(AI 검색용 요약)와 `/sitemap.xml`(스틸 사진 포함)도 자동. 숨긴 작품은 둘 다에서 빠지고 `noindex`가 붙는다.
+- `_config.yml`의 `same_as`에 YouTube·Vimeo 등 다른 프로필 주소를 넣으면 검색엔진이 같은 사람으로 묶는다.
+- 구글·네이버·빙 소유 확인 코드는 `google_site_verification` / `naver_site_verification` / `bing_site_verification`에 넣는다.

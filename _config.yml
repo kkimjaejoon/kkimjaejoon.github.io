@@ -1,10 +1,11 @@
 title: KIM JAE JOON
 description: >-
-  Portfolio of Kim Jae Joon, a Seoul-based filmmaker working across narrative
-  films, documentaries, and music videos.
+  Kim Jae Joon (김재준) is a Seoul-based documentary filmmaker who also directs
+  music videos and brand films, often working as a one-person crew across
+  producing, directing, cinematography and editing.
 keywords: >-
-  Kim Jae Joon, filmmaker, director, Seoul, narrative, documentary, music video,
-  portfolio, 김재준
+  Kim Jae Joon, 김재준, filmmaker, documentary filmmaker, 다큐멘터리 감독,
+  music video director, 뮤직비디오 감독, director, DP, editor, Seoul, 영상 감독
 author: Kim Jae Joon
 url: https://kimjaejoon.work
 og_image: /assets/og-image.jpg
@@ -67,3 +68,13 @@ about_photo: /assets/about/portrait.jpg
 about_photo_credit: photo by Jihoon Kim
 phone: +82 10-2644-9838
 instagram: kkimjaejoon
+# ── 검색 노출 (SEO) ──
+name_ko: 김재준
+job_title: Documentary Filmmaker
+location: Seoul, South Korea
+# 인스타그램 외 프로필 주소 (YouTube·Vimeo·IMDb 등). 검색엔진이 같은 사람으로 묶어줘요.
+same_as: []
+# 검색엔진 소유 확인 코드 (content="..." 안의 값만)
+google_site_verification: ""
+naver_site_verification: ""
+bing_site_verification: ""

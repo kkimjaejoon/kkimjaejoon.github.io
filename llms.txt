@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  AI 검색(ChatGPT·Perplexity·Claude 등)이 읽기 쉬운 요약. 작품 파일에서 자동으로 만들어진다.
+{%- endcomment -%}
+{%- include ordered-works.html -%}
+# {{ site.author }} ({{ site.name_ko }})
+
+> {{ site.description | normalize_whitespace | strip }}
+
+{{ site.author }} ({{ site.name_ko }}) is a {{ site.job_title | downcase }} based in {{ site.location }}. Documentary is the core of the work; he also directs music videos, live sessions and brand films. On most projects he works as a one-person crew: producer, director, director of photography (DP) and editor.
+
+김재준은 서울에서 활동하는 다큐멘터리 감독이자 필름메이커다. 다큐멘터리를 중심으로 뮤직비디오, 라이브 세션, 브랜드 필름을 연출하며, 대부분의 작품에서 제작·연출·촬영·편집을 혼자 맡는다.
+
+- Website: {{ site.url }}/
+- About: {{ site.url }}/about.html
+- Email: {{ site.email }}
+- Instagram: https://www.instagram.com/{{ site.instagram }}/
+{%- for u in site.same_as %}{% if u != "" %}
+- {{ u }}{% endif %}{% endfor %}
+{%- if site.collaborators %}
+- {{ site.collaborators_title | default: "Clients" }}: {{ site.collaborators | join: ", " }}
+{%- endif %}
+
+## Works
+{% for cat in site.filters %}
+{%- assign in_cat = ordered_works | where: "category", cat %}
+{%- if in_cat.size > 0 %}
+### {{ cat }}
+{% for w in in_cat %}
+- [{{ w.title }}]({{ w.url | absolute_url }}): {{ w.type }}, {{ w.year }}{% if w.artist %}. Artist: {{ w.artist }}{% endif %}{% if w.client %}. Client: {{ w.client }}{% endif %}. Role: {{ w.role }}.{% assign body = w.content | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip %}{% if body != "" %} {{ body }}{% endif %} Video: {{ w.videos | join: ", " }}
+{%- endfor %}
+{% endif %}
+{%- endfor %}

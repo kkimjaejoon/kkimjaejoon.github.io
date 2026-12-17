@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+{%- comment -%}
+  숨긴 작품(hidden: true)은 빼고, 작품 스틸 사진도 함께 알려주는 사이트맵.
+  (이 파일이 있으면 jekyll-sitemap 플러그인은 자기 사이트맵을 만들지 않는다)
+{%- endcomment -%}
+{%- include ordered-works.html -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>{{ site.url }}/</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+  <url>
+    <loc>{{ site.url }}/about.html</loc>
+    {%- if site.about_photo %}
+    <image:image><image:loc>{{ site.about_photo | absolute_url }}</image:loc></image:image>
+    {%- endif %}
+  </url>
+  {%- for w in ordered_works %}
+  {%- assign dir = "/assets/works/" | append: w.slug | append: "/" %}
+  {%- assign files = site.static_files | where_exp: "f", "f.path contains dir" | sort: "path" %}
+  <url>
+    <loc>{{ w.url | absolute_url }}</loc>
+    {%- for f in files %}
+    {%- assign ext = f.extname | downcase %}
+    {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
+    {%- assign first = f.basename | slice: 0 %}
+    {%- unless first == "_" %}
+    <image:image><image:loc>{{ f.path | absolute_url }}</image:loc></image:image>
+    {%- endunless %}
+    {%- endif %}
+    {%- endfor %}
+  </url>
+  {%- endfor %}
+</urlset>
