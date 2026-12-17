@@ -9,6 +9,4 @@ role: Producer, Director, D.P., Editor
 videos:
   - https://vimeo.com/903193349
 order: 9
-hidden: true
-sitemap: false
 ---

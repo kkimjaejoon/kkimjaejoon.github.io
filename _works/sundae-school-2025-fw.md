@@ -8,5 +8,7 @@ role: Director, D.P., Editor
 videos:
   - https://youtu.be/hl3MQcUu6mc
 order: 1
+hidden: true
+sitemap: false
 ---
 Selected works from the campaign.
