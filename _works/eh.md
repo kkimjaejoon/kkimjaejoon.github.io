@@ -1,5 +1,6 @@
 ---
 title: "EH !"
+slug: eh
 artist: "Jeongseosa"
 category: Music Video
 aspect: "5/3"

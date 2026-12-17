@@ -37,12 +37,12 @@ instagram: kkimjaejoon
 
 # ─────────────────────────────────────────────
 # 작품(works) 설정 — 아래는 건드릴 필요 없음
-# _works/작품이름.md  →  /work/작품이름.html
+# _works/작품이름.md  →  /work/작품이름.html  (slug: 가 있으면 그 이름으로)
 # ─────────────────────────────────────────────
 collections:
   works:
     output: true
-    permalink: /work/:name.html
+    permalink: /work/:slug.html
 
 defaults:
   - scope:

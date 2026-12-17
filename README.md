@@ -32,6 +32,7 @@ assets/works/new-mv/
 ```markdown
 ---
 title: "작품 제목"
+slug: new-mv                 # 주소·폴더 이름. 파일 이름과 같게 (없으면 파일 이름을 씀)
 artist: "아티스트"          # 없으면 줄 삭제
 category: Music Video       # 메인 필터: Commercial / Music Video / Documentary / Narrative / Live
 aspect: "16/9"              # 영상 비율 (가로/세로). 메인 카드·영상 플레이어·스틸이 모두 이 비율로 표시됨
@@ -52,8 +53,8 @@ order: 1                     # 메인 그리드 순서 (작을수록 앞)
 코드 없이 브라우저에서 작품과 사이트 설정을 고칠 수 있다. 설정은 `.pages.yml`.
 
 1. https://app.pagescms.org 에서 GitHub로 로그인 → 이 레포 선택
-2. **작품**: 목록에서 골라 고치거나 "새 작품"으로 추가. 저장하면 바로 커밋되고 1~2분 뒤 사이트 반영
-3. **작품 사진·영상**: 작품 파일 이름과 같은 폴더(예: `new-mv`)를 만들고 스틸·`snippet.mp4`를 올린다
+2. **작품**: 목록에서 골라 고치거나 "새 작품"으로 추가. "주소·폴더 이름"(slug)이 페이지 주소와 사진 폴더 이름이 된다. 저장하면 바로 커밋되고 1~2분 뒤 사이트 반영
+3. **작품 사진·영상**: slug와 같은 이름의 폴더(예: `new-mv`)를 만들고 스틸·`snippet.mp4`를 올린다
 4. **사이트 설정**: 이름 아래 한 줄, 하단 문구, Worked with, 연락처
 
 웹에서 올린 사진·영상은 main에 들어오면 GitHub Action(`.github/workflows/optimize-media.yml`)이

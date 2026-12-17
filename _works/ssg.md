@@ -1,5 +1,6 @@
 ---
 title: "SSG"
+slug: ssg
 artist: "AYCHA"
 category: Music Video
 aspect: "4/3"

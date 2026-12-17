@@ -1,5 +1,6 @@
 ---
 title: "I See"
+slug: i-see
 category: Narrative
 aspect: "4/3"
 year: 2024

@@ -1,5 +1,6 @@
 ---
 title: "PC CAFE (Feat. CIFIKA)"
+slug: pc-cafe
 artist: "Garzón Robie"
 category: Music Video
 aspect: "4/3"

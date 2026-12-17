@@ -1,5 +1,6 @@
 ---
 title: "From Apartment"
+slug: from-apartment
 artist: "Car, the garden"
 category: Live
 aspect: "16/9"

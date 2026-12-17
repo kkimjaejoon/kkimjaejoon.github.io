@@ -1,5 +1,6 @@
 ---
 title: "SUNDAE SCHOOL 2025 FW"
+slug: sundae-school-2025-fw
 category: Commercial
 aspect: "4/5"
 year: 2025

@@ -1,5 +1,6 @@
 ---
 title: "Bonfire"
+slug: bonfire
 artist: "CIFIKA"
 category: Live
 aspect: "2/1"

@@ -1,5 +1,6 @@
 ---
 title: "Endless"
+slug: endless
 category: Documentary
 aspect: "16/9"
 year: 2025

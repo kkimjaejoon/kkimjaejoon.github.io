@@ -1,5 +1,6 @@
 ---
 title: "Shut Down"
+slug: shut-down
 category: Narrative
 aspect: "2/1"
 year: 2024
