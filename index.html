@@ -8,7 +8,7 @@ home: true
 {%- assign works = ordered_works -%}
 <section id="work" class="works">
   <div class="works-head">
-    <h2 class="works-title">Selected Work</h2>
+    <h2 class="works-title">Selected Works</h2>
     <div class="filters" role="group" aria-label="Filter by category">
       <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
       {%- for cat in site.filters %}
@@ -47,7 +47,9 @@ home: true
         ></video>
       </div>
       <div class="work-caption">
-        <p class="work-name">{{ w.title }}{% if w.artist %} <span>{{ w.artist }}</span>{% endif %}</p>
+        {%- assign credit = w.artist | default: w.client -%}
+        {%- if w.artist and w.client %}{% assign credit = w.artist | append: " · " | append: w.client %}{% endif %}
+        <p class="work-name">{{ w.title }}{% if credit %} <span>{{ credit }}</span>{% endif %}</p>
         <p class="work-meta">{{ w.type }} · {{ w.year }}</p>
       </div>
     </a>
