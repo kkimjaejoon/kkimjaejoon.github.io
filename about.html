@@ -7,13 +7,16 @@ header: false
 footer: false
 ---
 <div class="container">
-  <div class="about-container">
+  <div class="about-container{% if site.about_photo %} has-photo{% endif %}">
+    <p id="home">
+      <a href="/" class="about-home-link">← Home</a>
+    </p>
+    {%- if site.about_photo %}
+    <figure class="about-photo">
+      <img src="{{ site.about_photo }}" alt="{{ site.author }}" width="900" height="1350" />
+    </figure>
+    {%- endif %}
     <div class="about-content">
-      <p id="home">
-        <a href="/" class="about-home-link">← Home</a>
-      </p>
-      <br />
-      <br />
       <p class="about-korean">
         김재준은 서울에서 활동하는 필름메이커다. 극영화부터 다큐멘터리,
         뮤직비디오까지 다양한 형식을 넘나들며, 장르와 형식의 경계를 허물고

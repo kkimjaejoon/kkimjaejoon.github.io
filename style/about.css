@@ -29,11 +29,57 @@
   font-size: clamp(18px, 6vw, 2rem);
 }
 
+#home {
+  align-self: flex-start;
+  margin-bottom: 2em;
+}
+
+.about-photo {
+  margin: 0 0 2rem;
+  align-self: flex-start;
+  width: min(60%, 260px);
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (min-width: 769px) {
+  .about-container.has-photo {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 56px;
+    align-content: center;
+    align-items: end;
+    max-width: 1100px;
+  }
+
+  .about-container.has-photo > :not(.about-photo) {
+    grid-column: 2;
+  }
+
+  .about-container.has-photo .about-photo {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
+}
+
 .about-korean {
   font-family: "Noto Sans KR", sans-serif !important;
 }
 
 @media screen and (max-width: 768px) {
+  .container {
+    height: auto;
+    min-height: 100vh;
+  }
+
   .about-container {
     font-size: clamp(12px, 4vw, 1.5rem);
     justify-content: flex-start;
