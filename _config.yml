@@ -19,6 +19,7 @@ collections:
     permalink: /work/:slug.html
 defaults:
   - scope:
+      path: ""
       type: works
     values:
       layout: work
@@ -49,7 +50,8 @@ role: A one man film crew
 collaborators_title: Selected Clients
 collaborators:
   - Kia
-  - Hyundai Motor Group
+  - Hyundai
+  - Toss
   - Paradise Culture Foundation
   - Teleport
   - POCLANOS

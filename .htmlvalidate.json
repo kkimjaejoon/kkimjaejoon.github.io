@@ -1,5 +1,5 @@
 {
   "rules": {
-    "void-style": "false"
+    "void-style": "off"
   }
 }
