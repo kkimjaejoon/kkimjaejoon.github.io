@@ -8,6 +8,6 @@ year: 2024
 type: Music Video
 role: Producer, Director, DP, Editor
 videos:
-  - https://vimeo.com/903193349
+  - https://youtu.be/x9c3wTW4aj8
 hidden: false
 ---
