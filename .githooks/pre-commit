@@ -1,0 +1,33 @@
+#!/bin/bash
+# ─────────────────────────────────────────────────────────────
+# 커밋 직전에 자동 실행: 이번 커밋에 포함된 작품 폴더의 사진·스니펫을
+# scripts/optimize-media.sh 로 줄인 뒤 다시 커밋에 넣는다.
+#
+#   처음 한 번만:  git config core.hooksPath .githooks
+#   건너뛰고 커밋: git commit --no-verify
+# ─────────────────────────────────────────────────────────────
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+
+# 이번 커밋에 추가·수정된 assets/works/ 아래 파일 → 작품 폴더 이름만 추림
+works="$(git diff --cached --name-only --diff-filter=ACMR -- assets/works/ \
+  | awk -F/ 'NF>=4 {print $3}' | sort -u)"
+
+if [ -n "$works" ]; then
+  echo "🎞  미디어 최적화 중..."
+  for w in $works; do
+    [ -d "assets/works/$w" ] || continue
+    ./scripts/optimize-media.sh "$w"
+    # 변환된 파일(PNG→JPG, MOV→MP4 등)과 삭제된 원본까지 커밋에 반영
+    git add -A -- "assets/works/$w"
+  done
+fi
+
+# GitHub은 100MB 넘는 파일을 거부함 → 미리 막기
+big="$(git diff --cached --name-only --diff-filter=ACMR -z \
+  | xargs -0 -I{} sh -c '[ -f "{}" ] && [ $(wc -c < "{}") -gt 95000000 ] && echo "{}"' || true)"
+if [ -n "$big" ]; then
+  echo "⚠️  95MB가 넘는 파일이 있어서 커밋을 멈췄어요:"
+  echo "$big" | sed 's/^/   /'
+  exit 1
+fi

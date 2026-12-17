@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<div class="work-container">
+  <div class="work-main-content">
+    <div class="work-caption">
+      <h1>&lt;{{ page.title }}&gt;{% if page.artist %} by {{ page.artist }}{% endif %}</h1>
+      <br />
+      <p>{{ page.year }}</p>
+      <p>{{ page.type }}</p>
+      <p>{{ page.role }}</p>
+      {%- assign text = content | strip_html | strip %}
+      {%- if text != "" %}
+      <br />
+      {{ content }}
+      {%- endif %}
+    </div>
+    <div class="work-visual">
+      {%- for v in page.videos %}
+      {% include embed.html url=v aspect=page.aspect title=page.title %}
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="work-gallery">
+    <div class="grid">
+      <div class="grid-sizer"></div>
+      {%- comment -%}
+        assets/works/<작품이름>/ 폴더 안의 사진을 파일 이름 순서대로 전부 보여준다.
+        snippet.jpg 와 이름이 _ 로 시작하는 파일은 제외.
+      {%- endcomment -%}
+      {%- assign dir = "/assets/works/" | append: page.slug | append: "/" -%}
+      {%- assign files = site.static_files | where_exp: "f", "f.path contains dir" | sort: "path" -%}
+      {%- for f in files -%}
+        {%- assign ext = f.extname | downcase -%}
+        {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" -%}
+          {%- unless f.basename == "snippet" %}
+      <div class="grid-item">
+        <img src="{{ f.path }}" alt="{{ page.title | escape }} — still {{ f.basename }}" class="media" />
+      </div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor %}
+      <div class="grid-item">
+        <a href="/">
+          <img src="/assets/icons/dead-end.jpg" alt="Back to home" class="media" />
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% include masonry.html gallery=true %}

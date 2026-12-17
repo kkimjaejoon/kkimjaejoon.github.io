@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────
+# 사이트 기본 정보 (모든 페이지에 공통으로 쓰임)
+# ─────────────────────────────────────────────
+title: KIM JAE JOON
+description: Portfolio of Kim Jae Joon, a Seoul-based filmmaker working across narrative films, documentaries, and music videos.
+keywords: Kim Jae Joon, filmmaker, director, Seoul, narrative, documentary, music video, portfolio, 김재준
+author: Kim Jae Joon
+url: https://kimjaejoon.work
+og_image: /assets/og-image.jpg
+
+email: info.kimjaejoon@gmail.com
+phone: +82 10-2644-9838
+instagram: kkimjaejoon
+
+# ─────────────────────────────────────────────
+# 작품(works) 설정 — 아래는 건드릴 필요 없음
+# _works/작품이름.md  →  /work/작품이름.html
+# ─────────────────────────────────────────────
+collections:
+  works:
+    output: true
+    permalink: /work/:name.html
+
+defaults:
+  - scope:
+      type: works
+    values:
+      layout: work
+      css: [work]
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - scripts
+  - .htmlvalidate.json
