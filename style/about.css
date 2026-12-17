@@ -21,6 +21,11 @@
   justify-content: space-between;
 }
 
+.about-contacts-container {
+  /* 이력(Film Festivals·Clients)과 같은 크기 */
+  font-size: 0.7em;
+}
+
 .about-contacts {
   line-height: 1.7;
 }
