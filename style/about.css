@@ -40,6 +40,13 @@
   width: min(60%, 260px);
 }
 
+.about-photo figcaption {
+  margin-top: 0.6em;
+  font-size: 0.75rem;
+  opacity: 0.55;
+  letter-spacing: 0.01em;
+}
+
 .about-photo img {
   display: block;
   width: 100%;

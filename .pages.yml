@@ -179,6 +179,10 @@ content:
         description: 세로 사진 권장 (2:3). 3MB 이하로 줄여서 올려주세요. 비우면 사진 없이 글만 나와요.
         options:
           media: about
+      - name: about_photo_credit
+        label: About 사진 크레딧
+        type: string
+        description: '사진 아래 작게 나와요. 예: photo by Jihoon Kim. 비우면 안 나와요.'
       - name: stills
         label: 작품 페이지 기본 스틸 장수
         type: number

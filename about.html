@@ -14,6 +14,9 @@ footer: false
     {%- if site.about_photo %}
     <figure class="about-photo">
       <img src="{{ site.about_photo }}" alt="{{ site.author }}" width="900" height="1350" />
+      {%- if site.about_photo_credit %}
+      <figcaption>{{ site.about_photo_credit }}</figcaption>
+      {%- endif %}
     </figure>
     {%- endif %}
     <div class="about-content">
