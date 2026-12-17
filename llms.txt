@@ -38,7 +38,7 @@ sitemap: false
 {%- if in_cat.size > 0 %}
 ### {{ cat }}
 {% for w in in_cat %}
-- [{{ w.title }}]({{ w.url | absolute_url }}): {{ w.type }}, {{ w.year }}{% if w.artist %}. Artist: {{ w.artist }}{% endif %}{% if w.client %}. Client: {{ w.client }}{% endif %}. Role: {{ w.role }}.{% assign body = w.content | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip %}{% if body != "" %} {{ body }}{% endif %} Video: {{ w.videos | join: ", " }}
+- [{{ w.title }}]({{ w.url | absolute_url }}): {{ w.type }}, {{ w.year }}{% if w.artist %}. Artist: {{ w.artist }}{% endif %}{% if w.client %}. Client: {{ w.client }}{% endif %}. Role: {{ w.role }}.{% assign body = w.content | strip_html | replace: "&amp;", "&" | normalize_whitespace | strip %}{% if body != "" %} {{ body }}{% endif %} Video: {{ w.videos | join: ", " }}{% if w.kmdb %} KMDb: {{ w.kmdb }}{% endif %}
 {%- endfor %}
 {% endif %}
 {%- endfor %}

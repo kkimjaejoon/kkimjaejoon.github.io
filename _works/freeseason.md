@@ -12,6 +12,7 @@ videos:
   - https://youtu.be/9qY3P47tcY0
 stills: 5
 hidden: false
+kmdb: https://www.kmdb.or.kr/db/kor/detail/movie/A/14229
 ---
 
 Official Selections\

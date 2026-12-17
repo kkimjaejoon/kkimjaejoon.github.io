@@ -107,7 +107,8 @@
       {%- if page.client %}
       "sponsor": { "@type": "Organization", "name": {{ page.client | jsonify }} },
       {%- endif %}
-      "sameAs": {{ page.videos | jsonify }},
+      {%- assign work_links = page.videos %}{% if page.kmdb %}{% assign kl = page.kmdb | split: "|" %}{% assign work_links = work_links | concat: kl %}{% endif %}
+      "sameAs": {{ work_links | jsonify }},
       "isPartOf": { "@id": {{ base | append: "/#website" | jsonify }} }
     },
     {
