@@ -6,7 +6,7 @@ category: Music Video
 aspect: "5/3"
 year: 2025
 type: Music Video
-role: Producer, Director, D.P., Editor
+role: Producer, Director, DP, Editor
 videos:
   - https://youtu.be/SRDjzTxf9AA
 order: 4

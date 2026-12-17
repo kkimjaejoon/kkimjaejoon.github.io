@@ -34,11 +34,11 @@ assets/works/new-mv/
 title: "작품 제목"
 slug: new-mv                 # 주소·폴더 이름. 파일 이름과 같게 (없으면 파일 이름을 씀)
 artist: "아티스트"          # 없으면 줄 삭제
-category: Music Video       # 메인 필터: Commercial / Music Video / Documentary / Narrative / Live
+category: Music Video       # 메인 필터: Commercial / Music Video / Documentary / Narrative
 aspect: "16/9"              # 영상 비율 (가로/세로). 메인 카드·영상 플레이어·스틸이 모두 이 비율로 표시됨
 year: 2026
 type: Music Video
-role: Director, D.P., Editor
+role: Director, DP, Editor
 videos:
   - https://youtu.be/XXXXXXXXXXX   # 유튜브/비메오 주소 그대로 붙여넣기. 여러 개 가능
 order: 1                     # 메인 그리드 순서 (작을수록 앞)

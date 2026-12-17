@@ -2,11 +2,11 @@
 title: "Bonfire"
 slug: bonfire
 artist: "CIFIKA"
-category: Live
+category: Music Video
 aspect: "2/1"
 year: 2024
 type: Live Performance
-role: Director, D.P., Editor
+role: Director, DP, Editor
 videos:
   - https://youtu.be/WJHS-i_OERE
   - https://youtu.be/7kwetpchVvw

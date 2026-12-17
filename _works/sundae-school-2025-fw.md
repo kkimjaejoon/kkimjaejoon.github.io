@@ -6,7 +6,7 @@ category: Commercial
 aspect: 4/5
 year: 2025
 type: Fashion Film
-role: Director, D.P., Editor
+role: Director, DP, Editor
 videos:
   - https://youtu.be/hl3MQcUu6mc
 order: 2

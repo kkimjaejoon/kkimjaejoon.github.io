@@ -5,7 +5,7 @@ category: Narrative
 aspect: "2/1"
 year: 2024
 type: Narrative
-role: Producer, Director, D.P., Editor
+role: Producer, Director, DP, Editor
 videos:
   - https://youtu.be/F4BiR7VrIPw
 order: 6

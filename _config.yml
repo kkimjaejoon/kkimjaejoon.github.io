@@ -16,7 +16,7 @@ tagline: Commercials, music videos & documentaries.
 intro: Directing, shooting and editing — from brand films to live sessions.
 
 # 메인 필터에 나오는 카테고리 (작품 파일의 category와 철자가 같아야 함)
-filters: [Commercial, Music Video, Documentary, Narrative, Live]
+filters: [Commercial, Music Video, Documentary, Narrative]
 
 # "Worked with" 목록
 collaborators:
