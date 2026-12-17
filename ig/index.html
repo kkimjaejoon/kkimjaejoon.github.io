@@ -1,0 +1,22 @@
+---
+layout: null
+permalink: /ig/
+sitemap: false
+---
+{%- comment -%}
+  인스타그램 프로필용 짧은 주소: kimjaejoon.work/ig
+  → 애널리틱스가 "instagram / social"로 집계하도록 UTM을 붙여 메인으로 바로 이동
+{%- endcomment -%}
+{%- assign target = "/?utm_source=instagram&utm_medium=social&utm_campaign=profile" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="{{ site.url }}/" />
+<meta http-equiv="refresh" content="0; url={{ target }}" />
+<script>location.replace("{{ target }}");</script>
+<title>{{ site.author }}</title>
+</head>
+<body><a href="{{ target }}">kimjaejoon.work</a></body>
+</html>
