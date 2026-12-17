@@ -31,7 +31,8 @@
 }
 
 #home {
-  font-size: clamp(18px, 6vw, 2rem);
+  /* 본문과 같은 크기 */
+  font-size: 1em;
 }
 
 #home {
