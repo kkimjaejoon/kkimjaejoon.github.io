@@ -11,14 +11,18 @@ og_image: /assets/og-image.jpg
 # 메인 상단 이름 아래 한 줄
 role: Director & Cinematographer — Seoul
 
-# 메인 하단 문구
+# 메인 하단 문구 (Worked with 아래)
 tagline: Commercials, music videos & documentaries.
 intro: Directing, shooting and editing — from brand films to live sessions.
+about_link: About →
+# 작품·About 페이지 하단 문구
+footer_cta: Have a project in mind?
 
 # 메인 필터에 나오는 카테고리 (작품 파일의 category와 철자가 같아야 함)
 filters: [Commercial, Music Video, Documentary, Narrative]
 
-# "Worked with" 목록
+# "Worked with" 제목과 목록
+collaborators_title: Worked with
 collaborators:
   - Sundae School
   - Cadejo

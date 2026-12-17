@@ -2,10 +2,10 @@
   {%- if include.home %}
   <div class="footer-intro">
     <p class="footer-tagline">{{ site.tagline }}</p>
-    <p class="footer-text">{{ site.intro }} <a href="/about.html">About →</a></p>
+    <p class="footer-text">{{ site.intro }} <a href="/about.html">{{ site.about_link | default: "About →" }}</a></p>
   </div>
   {%- else %}
-  <p class="footer-tagline footer-tagline--small">Have a project in mind?</p>
+  <p class="footer-tagline footer-tagline--small">{{ site.footer_cta | default: "Have a project in mind?" }}</p>
   {%- endif %}
   <div class="footer-contacts">
     <a href="mailto:{{ site.email }}">{{ site.email }}</a>
