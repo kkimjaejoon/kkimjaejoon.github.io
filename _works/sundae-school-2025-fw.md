@@ -1,7 +1,7 @@
 ---
 title: "SUNDAE SCHOOL 2025 FW"
 category: Commercial
-aspect: "4:5"
+aspect: "4/5"
 year: 2025
 type: Fashion Film
 role: Director, D.P., Editor

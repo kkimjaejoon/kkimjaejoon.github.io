@@ -1,7 +1,7 @@
 {%- comment -%}
-  "4:5" 같은 비율 문자열을 숫자로: ratio_w, ratio_h, ratio (가로/세로)
+  "4/5" 또는 "4:5" 같은 비율 문자열을 숫자로: ratio_w, ratio_h, ratio (가로/세로)
 {%- endcomment -%}
-{%- assign _parts = include.aspect | default: "16:9" | split: ":" -%}
+{%- assign _parts = include.aspect | default: "16:9" | append: "" | replace: "/", ":" | split: ":" -%}
 {%- assign ratio_w = _parts[0] | strip -%}
 {%- assign ratio_h = _parts[1] | strip -%}
 {%- assign ratio = ratio_w | times: 1.0 | divided_by: ratio_h -%}

@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────
+# 웹(Pages CMS)이나 GitHub 웹에서 올린 사진·영상은 맥의 pre-commit hook을
+# 거치지 않는다. 그래서 main에 assets/works/ 변경이 들어오면 여기서
+# scripts/optimize-media.sh 를 돌려 줄인 뒤 다시 커밋하고, 사이트를 다시 빌드한다.
+# 이미 줄어든 파일은 스크립트가 건너뛰므로 맥에서 올린 커밋에는 아무 변화 없음.
+# ─────────────────────────────────────────────────────────────
+name: Optimize media
+
+on:
+  push:
+    branches: [main]
+    paths: ["assets/works/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: optimize-media
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick ffmpeg >/dev/null
+
+      - name: Optimize changed works
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || [ -z "$before" ] || [ "$before" = 0000000000000000000000000000000000000000 ]; then
+            works="$(ls assets/works)"
+          else
+            works="$(git diff --name-only --diff-filter=ACMR "$before" HEAD -- assets/works/ | awk -F/ 'NF>=4 {print $3}' | sort -u)"
+          fi
+          echo "works: $works"
+          for w in $works; do
+            [ -d "assets/works/$w" ] && ./scripts/optimize-media.sh "$w"
+          done
+
+      - name: Commit and rebuild site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A assets/works
+          if git diff --cached --quiet; then
+            echo "줄일 파일 없음"; exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Optimize uploaded media"
+          git push
+          # 봇 커밋은 Pages 빌드를 다시 안 띄울 수 있어서 직접 요청
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

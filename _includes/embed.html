@@ -20,7 +20,7 @@
     {%- assign src = "https://player.vimeo.com/video/" | append: id -%}
   {%- endunless -%}
 {%- endif -%}
-{%- assign ratio = include.aspect | default: "16:9" | split: ":" -%}
+{%- assign ratio = include.aspect | default: "16:9" | append: "" | replace: "/", ":" | split: ":" -%}
 {%- assign pad = ratio[1] | times: 100.0 | divided_by: ratio[0] -%}
 <div class="work-visual-container work-visual-container-reframe" style="padding-bottom: {{ pad }}%">
   <iframe

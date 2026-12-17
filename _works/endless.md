@@ -1,7 +1,7 @@
 ---
 title: "Endless"
 category: Documentary
-aspect: "16:9"
+aspect: "16/9"
 year: 2025
 type: Documentary
 role: Producer, Director, D.P., Editor

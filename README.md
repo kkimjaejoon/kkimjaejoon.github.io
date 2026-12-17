@@ -34,7 +34,7 @@ assets/works/new-mv/
 title: "작품 제목"
 artist: "아티스트"          # 없으면 줄 삭제
 category: Music Video       # 메인 필터: Commercial / Music Video / Documentary / Narrative / Live
-aspect: "16:9"              # 영상 비율. 메인 카드·영상 플레이어·스틸이 모두 이 비율로 표시됨
+aspect: "16/9"              # 영상 비율 (가로/세로). 메인 카드·영상 플레이어·스틸이 모두 이 비율로 표시됨
 year: 2026
 type: Music Video
 role: Director, D.P., Editor
@@ -47,12 +47,25 @@ order: 1                     # 메인 그리드 순서 (작을수록 앞)
 
 **4. 커밋 & 푸시** — 끝. 메인 그리드, 작품 페이지, 공유 미리보기(OG), sitemap 전부 자동.
 
+## 웹에서 편집하기 (Pages CMS)
+
+코드 없이 브라우저에서 작품과 사이트 설정을 고칠 수 있다. 설정은 `.pages.yml`.
+
+1. https://app.pagescms.org 에서 GitHub로 로그인 → 이 레포 선택
+2. **작품**: 목록에서 골라 고치거나 "새 작품"으로 추가. 저장하면 바로 커밋되고 1~2분 뒤 사이트 반영
+3. **작품 사진·영상**: 작품 파일 이름과 같은 폴더(예: `new-mv`)를 만들고 스틸·`snippet.mp4`를 올린다
+4. **사이트 설정**: 이름 아래 한 줄, 하단 문구, Worked with, 연락처
+
+웹에서 올린 사진·영상은 main에 들어오면 GitHub Action(`.github/workflows/optimize-media.yml`)이
+맥의 pre-commit hook과 같은 스크립트로 줄여서 다시 커밋한다. 그래서 웹에서 저장한 뒤 맥에서 작업할 땐 먼저 `git pull`.
+한 파일 50MB까지 올릴 수 있고, 올린 원본은 git 기록에 남으니 가능하면 줄인 파일을 올리는 게 좋다. HEIC는 JPG로 바꿔서.
+
 ## 선택 항목
 
 | 항목 | 설명 |
 | --- | --- |
 | `client: "브랜드명"` | 광고 작업의 클라이언트 (작품 페이지 크레딧에 표시) |
-| `video_aspect: "16:9"` | 유튜브/비메오 플레이어 비율이 `aspect`(메인 카드 비율)와 다를 때 |
+| `video_aspect: "16/9"` | 유튜브/비메오 플레이어 비율이 `aspect`(메인 카드 비율)와 다를 때 |
 | `stills: 9` | 작품 페이지 스틸 장수 (기본 6장, 파일 이름 순서) |
 | `hidden: true` | 메인 그리드에서 숨김 (페이지 주소는 살아있음) |
 | `sitemap: false` | 검색엔진 sitemap에서 제외 |

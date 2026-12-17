@@ -2,7 +2,7 @@
 title: "SSG"
 artist: "AYCHA"
 category: Music Video
-aspect: "4:3"
+aspect: "4/3"
 year: 2024
 type: Music Video
 role: Producer, Director, D.P., Editor

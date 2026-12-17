@@ -1,7 +1,7 @@
 ---
 title: "Shut Down"
 category: Narrative
-aspect: "2:1"
+aspect: "2/1"
 year: 2024
 type: Narrative
 role: Producer, Director, D.P., Editor
