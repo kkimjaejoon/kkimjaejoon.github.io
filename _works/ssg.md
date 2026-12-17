@@ -9,4 +9,5 @@ type: Music Video
 role: Producer, Director, DP, Editor
 videos:
   - https://vimeo.com/903193349
+hidden: true
 ---
