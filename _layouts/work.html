@@ -56,7 +56,8 @@ layout: default
   </section>
 
   {%- comment -%} 이전 / 다음 작품 (메인 그리드 순서 기준) {%- endcomment -%}
-  {%- assign works = site.works | where_exp: "w", "w.hidden != true" | sort: "order", "last" -%}
+  {%- include ordered-works.html -%}
+  {%- assign works = ordered_works -%}
   {%- assign prev = nil -%}{%- assign next = nil -%}
   {%- for w in works -%}
     {%- if w.url == page.url -%}

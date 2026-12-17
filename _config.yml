@@ -8,6 +8,22 @@ keywords: >-
 author: Kim Jae Joon
 url: https://kimjaejoon.work
 og_image: /assets/og-image.jpg
+# 메인 그리드 순서 (작품의 주소·폴더 이름). 여기 없는 작품은 맨 앞에 최근 것부터 나옴
+main_order:
+  - echo
+  - hex
+  - umaka-live-at-kir
+  - bonfire-movie
+  - freeseason
+  - pc-cafe
+  - sundae-school-2025-fw
+  - endless
+  - eh
+  - from-apartment
+  - shut-down
+  - bonfire
+  - i-see
+  - ssg
 filters:
   - Documentary
   - Music Video

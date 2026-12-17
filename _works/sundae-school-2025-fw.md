@@ -9,7 +9,6 @@ type: Fashion Film
 role: Director, DP, Editor
 videos:
   - https://youtu.be/hl3MQcUu6mc
-order: 2
 hidden: true
 ---
 Selected works from the campaign.

@@ -9,7 +9,6 @@ type: Documentary
 role: Producer, Director, DP, Editor
 videos:
   - https://youtu.be/9qY3P47tcY0
-order: 2
 stills: 5
 hidden: false
 ---

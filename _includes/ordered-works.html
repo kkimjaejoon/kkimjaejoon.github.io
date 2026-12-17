@@ -1,0 +1,22 @@
+{%- comment -%}
+  메인 그리드·이전/다음 작품 순서 → ordered_works
+  1) _config.yml의 main_order에 없는 작품(새로 올린 작품)을 맨 앞에, 최근 추가한 것부터
+  2) 그다음 main_order 순서대로
+  숨긴 작품(hidden: true)은 빠짐
+{%- endcomment -%}
+{%- assign _visible = site.works | where_exp: "w", "w.hidden != true" -%}
+{%- assign _order = site.main_order | default: empty -%}
+{%- assign _new = "" | split: "" -%}
+{%- for w in _visible -%}
+  {%- unless _order contains w.slug -%}
+    {%- assign _one = _visible | where: "slug", w.slug -%}
+    {%- assign _new = _new | concat: _one -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign _new_dated = _new | where_exp: "w", "w.added" | sort: "added" | reverse -%}
+{%- assign _new_undated = _new | where_exp: "w", "w.added == nil" | sort: "year" | reverse -%}
+{%- assign ordered_works = _new_dated | concat: _new_undated -%}
+{%- for s in _order -%}
+  {%- assign _one = _visible | where: "slug", s -%}
+  {%- assign ordered_works = ordered_works | concat: _one -%}
+{%- endfor -%}

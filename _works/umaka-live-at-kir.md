@@ -9,6 +9,5 @@ type: Live Performance
 role: Producer, Director, DP, Editor
 videos:
   - https://youtu.be/7pwfOtURpEM
-order: 1
 hidden: false
 ---

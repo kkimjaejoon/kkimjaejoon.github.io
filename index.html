@@ -4,7 +4,8 @@ title: Filmmaker Portfolio
 css: [index]
 home: true
 ---
-{%- assign works = site.works | where_exp: "w", "w.hidden != true" | sort: "order", "last" -%}
+{%- include ordered-works.html -%}
+{%- assign works = ordered_works -%}
 <section id="work" class="works">
   <div class="works-head">
     <h2 class="works-title">Selected Work</h2>

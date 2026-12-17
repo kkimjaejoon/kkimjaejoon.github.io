@@ -9,5 +9,4 @@ type: Music Video
 role: Director, DP, Editor
 videos:
   - https://youtu.be/PJrXiV_Rtuc
-order: 2
 ---
