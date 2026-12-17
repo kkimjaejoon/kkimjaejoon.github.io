@@ -1,0 +1,179 @@
+# ─────────────────────────────────────────────
+# Pages CMS 설정 — https://app.pagescms.org 에서 GitHub로 로그인하면
+# 이 파일대로 "작품 / 사이트 설정 / 사진·영상" 편집 화면이 만들어진다.
+# ─────────────────────────────────────────────
+
+settings:
+  content:
+    # 화면에 없는 항목(sitemap, collections 등)은 저장할 때 그대로 둔다
+    merge: true
+
+media:
+  - name: works
+    label: 작품 사진·영상
+    input: assets/works
+    output: /assets/works
+    extensions: [jpg, jpeg, png, webp, mp4, mov, m4v]
+    rename: safe
+    # 올린 원본은 git 기록에 남으므로 너무 큰 파일은 막는다.
+    # 올린 뒤 GitHub Action(.github/workflows/optimize-media.yml)이 웹용 크기로 줄여준다.
+    maxsize: 50MB
+
+content:
+  - name: works
+    label: 작품
+    type: collection
+    path: _works
+    format: yaml-frontmatter
+    filename:
+      template: "{fields.slug}.md"
+    view:
+      primary: title
+      fields: [title, slug, category, year, hidden]
+      sort: [added, year, title]
+      default:
+        sort: added
+        order: desc
+    create:
+      label: 새 작품
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: slug
+        label: 주소·폴더 이름
+        type: string
+        required: true
+        description: >-
+          영문 소문자·숫자·하이픈만 (예: `new-mv`).
+          페이지 주소는 kimjaejoon.work/work/**이름**.html 이 되고,
+          사진·영상은 **작품 사진·영상**에 같은 이름의 폴더를 만들어 올려요.
+          만든 뒤에 바꾸면 주소가 바뀌니, 바꿀 땐 사진 폴더 이름도 같이 바꿔야 해요.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: 영문 소문자·숫자·하이픈만 쓸 수 있어요. (예 new-mv)
+      - name: artist
+        label: 아티스트
+        type: string
+        description: 없으면 비워두세요.
+      - name: client
+        label: 클라이언트
+        type: string
+        description: 광고 작업의 브랜드명. 없으면 비워두세요.
+      - name: category
+        label: 카테고리
+        type: select
+        required: true
+        description: 메인 필터에 쓰여요.
+        options:
+          values: [Documentary, Music Video, Commercial, Narrative]
+      - name: aspect
+        label: 영상 비율
+        type: string
+        required: true
+        default: "16/9"
+        description: '가로/세로로 적어요. 예: 16/9, 2/1, 4/3, 5/3, 4/5. 메인 카드·플레이어·스틸이 모두 이 비율로 보여요.'
+        pattern:
+          regex: '^\d+(\.\d+)?/\d+(\.\d+)?$'
+          message: '16/9처럼 가로/세로로 적어주세요. (16:9는 저장하면 숫자로 바뀌어서 쓸 수 없어요)'
+      - name: video_aspect
+        label: 플레이어 비율 (선택)
+        type: string
+        description: 유튜브/비메오 플레이어 비율이 위 비율과 다를 때만 적어요.
+        pattern:
+          regex: '^(\d+(\.\d+)?/\d+(\.\d+)?)?$'
+          message: '16/9처럼 가로/세로로 적어주세요.'
+      - name: year
+        label: 연도
+        type: number
+        required: true
+      - name: type
+        label: 종류
+        type: string
+        description: '작품 페이지에 보이는 종류. 예: Music Video, Live Performance, Fashion Film'
+      - name: role
+        label: 역할
+        type: string
+        default: Director, DP, Editor
+      - name: videos
+        label: 영상 주소
+        type: string
+        list: true
+        required: true
+        description: 유튜브·비메오 주소를 그대로 붙여넣어요. 여러 개 가능.
+      - name: stills
+        label: 스틸 장수
+        type: number
+        description: 비워두면 6장. 작품 폴더 사진이 파일 이름 순서로 보여요.
+      - name: hidden
+        label: 메인에서 숨기기
+        type: boolean
+        description: 켜면 메인 그리드에서 빠져요. 페이지 주소는 살아있어요.
+      - name: body
+        label: 작품 설명
+        type: text
+      - name: added
+        label: 추가한 시각
+        type: date
+        hidden: true
+        options:
+          time: true
+          format: yyyyMMddHHmm
+
+  - name: site
+    label: 사이트 설정
+    type: file
+    path: _config.yml
+    format: yaml
+    fields:
+      - name: main_order
+        label: 메인 순서
+        type: reference
+        list: true
+        description: 손잡이를 끌어 순서를 바꿔요. 여기 없는 작품(새로 올린 작품)은 맨 앞에 최근 것부터 나와요. 숨긴 작품은 목록에 있어도 안 보여요.
+        options:
+          collection: works
+          value: '{fields.slug}'
+          label: '{fields.title}'
+          search: title,slug
+      - name: role
+        label: 이름 아래 한 줄
+        type: string
+        description: 메인 맨 위 이름 바로 아래
+      - name: collaborators_title
+        label: Worked with 제목
+        type: string
+      - name: collaborators
+        label: Worked with 목록
+        type: string
+        list: true
+        description: 한 줄에 하나씩. 메인에는 · 로 이어서 보여요.
+      - name: tagline
+        label: 메인 하단 큰 문구
+        type: string
+        description: Worked with 아래 크게 보이는 한 줄
+      - name: intro
+        label: 메인 하단 작은 문구
+        type: string
+        description: 큰 문구 아래 설명 한 줄
+      - name: about_link
+        label: About 링크 글자
+        type: string
+        description: 작은 문구 끝에 붙는 About 페이지 링크
+      - name: footer_cta
+        label: 작품·About 페이지 하단 문구
+        type: string
+        description: 메인이 아닌 페이지 맨 아래, 연락처 위
+      - name: stills
+        label: 작품 페이지 기본 스틸 장수
+        type: number
+      - name: email
+        label: 이메일
+        type: string
+      - name: phone
+        label: 전화
+        type: string
+      - name: instagram
+        label: 인스타그램 아이디
+        type: string
