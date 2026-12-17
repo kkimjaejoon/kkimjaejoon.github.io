@@ -41,7 +41,7 @@
   color: #0a0a0a;
 }
 
-/* 한 줄의 카드 높이가 같아지는 배치 — 카드별 flex 값은 index.html에서 비율로 계산 */
+/* 한 줄에 최대 2개, 같은 줄 카드 높이가 같아지는 배치 — --r(가로/세로 비율)은 index.html에서 넣음 */
 .works-grid {
   display: flex;
   flex-wrap: wrap;
@@ -49,13 +49,15 @@
   gap: 48px 24px;
 }
 
-.works-filler {
-  flex: 999 1 0px;
-  height: 0;
+.work-card.is-alone {
+  flex: 0 1 calc((100% - var(--gap)) / 2);
 }
 
 .work-card {
-  min-width: 0;
+  --gap: 24px;
+  flex: var(--r) 1 calc(var(--r) * (100% - var(--gap)) / 4);
+  /* 세로 영상(4:5 등)이 3개 이상 한 줄에 들어가지 않도록 */
+  min-width: calc((100% - 2 * var(--gap)) / 3 + 1px);
   display: flex;
   flex-direction: column;
   gap: 14px;

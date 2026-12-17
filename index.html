@@ -20,18 +20,18 @@ home: true
   </div>
 
   {%- comment -%}
-    한 줄에 놓인 작품들의 높이가 같아지도록, 각 카드의 폭을 영상 비율(aspect)만큼 준다.
+    한 줄에 최대 2개. 두 작품의 높이가 같아지도록 각 카드의 폭을 영상 비율(aspect)만큼 준다.
+    기본 폭 = 비율 × (전체 폭 − 간격) / 4 → 가로 영상은 2개까지만 한 줄에 들어간다.
   {%- endcomment %}
   <div class="works-grid">
     {%- for w in works %}
     {%- include ratio.html aspect=w.aspect %}
     {%- assign dir = "/assets/works/" | append: w.slug %}
-    {%- assign basis = ratio | times: 300 | round %}
     <a
       href="{{ w.url }}"
       class="work-card"
       data-category="{{ w.category | slugify }}"
-      style="flex: {{ ratio | round: 3 }} 1 {{ basis }}px"
+      style="--r: {{ ratio | round: 4 }}"
     >
       <div class="work-media" style="aspect-ratio: {{ ratio_w }} / {{ ratio_h }}">
         <video
@@ -51,7 +51,6 @@ home: true
       </div>
     </a>
     {%- endfor %}
-    <div class="works-filler" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -63,6 +62,19 @@ home: true
 {%- endif %}
 
 <script>
+  // 보이는 작품 수가 홀수면 마지막 작품은 혼자 한 줄 → 화면 절반 폭으로
+  function markAlone() {
+    var cards = Array.prototype.filter.call(
+      document.querySelectorAll(".work-card"),
+      function (c) { return !c.hidden; }
+    );
+    document.querySelectorAll(".work-card").forEach(function (c) {
+      c.classList.remove("is-alone");
+    });
+    if (cards.length % 2 === 1) cards[cards.length - 1].classList.add("is-alone");
+  }
+  markAlone();
+
   document.querySelectorAll(".filter").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var f = btn.dataset.filter;
@@ -74,6 +86,7 @@ home: true
       document.querySelectorAll(".work-card").forEach(function (card) {
         card.hidden = f !== "all" && card.dataset.category !== f;
       });
+      markAlone();
     });
   });
 </script>
