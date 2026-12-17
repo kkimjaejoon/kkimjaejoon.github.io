@@ -2,6 +2,7 @@
 title: "Free Season: IDGF"
 slug: freeseason
 artist: Cadejo
+client: Teleport
 category: Documentary
 aspect: 16/9
 year: 2026

@@ -6,7 +6,7 @@ category: Music Video
 aspect: 2/1
 year: 2024
 type: Live Performance
-role: Director, DP, Editor
+role: Producer, Director, DP, Editor
 videos:
   - https://youtu.be/WJHS-i_OERE
   - https://youtu.be/7kwetpchVvw
