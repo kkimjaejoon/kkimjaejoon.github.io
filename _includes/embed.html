@@ -14,7 +14,12 @@
 {%- elsif u contains "youtube.com/shorts/" -%}
   {%- assign id = u | split: "shorts/" | last | split: "?" | first -%}
   {%- assign src = "https://www.youtube.com/embed/" | append: id -%}
-{%- elsif u contains "vimeo.com/" -%}
+{%- endif -%}
+{%- comment -%} 유튜브: 애널리틱스가 재생·완료를 집계할 수 있게 enablejsapi=1 {%- endcomment -%}
+{%- if src contains "youtube.com/embed/" -%}
+  {%- if src contains "?" %}{% assign src = src | append: "&enablejsapi=1" %}{% else %}{% assign src = src | append: "?enablejsapi=1" %}{% endif -%}
+{%- endif -%}
+{%- if u contains "vimeo.com/" -%}
   {%- unless u contains "player.vimeo.com" -%}
     {%- assign id = u | split: "vimeo.com/" | last | split: "?" | first | split: "/" | first -%}
     {%- assign src = "https://player.vimeo.com/video/" | append: id -%}
