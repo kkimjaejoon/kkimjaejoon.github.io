@@ -6,7 +6,7 @@ layout: default
 <article class="work">
   <section class="work-videos">
     {%- for v in page.videos %}
-    {% include embed.html url=v aspect=video_aspect title=page.title %}
+    {% include embed.html url=v aspect=video_aspect title=page.title eager=forloop.first %}
     {%- endfor %}
   </section>
 

@@ -38,11 +38,10 @@ home: true
         <video
           src="{{ dir }}/snippet.mp4"
           poster="{{ dir }}/snippet.jpg"
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           aria-label="{{ w.title | escape }}"
         ></video>
       </div>
@@ -77,6 +76,19 @@ home: true
     if (cards.length % 2 === 1) cards[cards.length - 1].classList.add("is-alone");
   }
   markAlone();
+
+  // 스니펫 영상은 화면에 보일 때만 받아서 재생 → 첫 로딩이 가볍다 (모양은 그대로)
+  (function () {
+    var vids = document.querySelectorAll(".work-media video");
+    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (!("IntersectionObserver" in window)) { vids.forEach(play); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) play(e.target); else e.target.pause();
+      });
+    }, { rootMargin: "200px 0px" });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
 
   document.querySelectorAll(".filter").forEach(function (btn) {
     btn.addEventListener("click", function () {
