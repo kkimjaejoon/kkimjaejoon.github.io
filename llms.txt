@@ -20,7 +20,14 @@ sitemap: false
 - Email: {{ site.email }}
 - Instagram: https://www.instagram.com/{{ site.instagram }}/
 {%- for u in site.same_as %}{% if u != "" %}
-- {{ u }}{% endif %}{% endfor %}
+{%- assign label = "Profile" %}
+{%- if u contains "youtube.com" or u contains "youtu.be" %}{% assign label = "YouTube" %}
+{%- elsif u contains "imdb.com" %}{% assign label = "IMDb" %}
+{%- elsif u contains "behance.net" %}{% assign label = "Behance" %}
+{%- elsif u contains "linkedin.com" %}{% assign label = "LinkedIn" %}
+{%- elsif u contains "filmfreeway.com" %}{% assign label = "FilmFreeway" %}
+{%- endif %}
+- {{ label }}: {{ u }}{% endif %}{% endfor %}
 {%- if site.collaborators %}
 - {{ site.collaborators_title | default: "Clients" }}: {{ site.collaborators | join: ", " }}
 {%- endif %}
