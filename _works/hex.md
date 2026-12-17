@@ -10,6 +10,6 @@ role: Assistant Director
 videos:
   - https://youtu.be/kHRE2090mCU
 order: 1
-stills: 0
+stills: 6
 hidden: false
 ---
