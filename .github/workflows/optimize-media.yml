@@ -24,7 +24,7 @@ jobs:
   optimize:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -56,6 +56,12 @@ jobs:
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Optimize uploaded media"
-          git push
+          # 그 사이 웹에서 또 올린 파일이 있으면 그 위에 얹어서 다시 푸시
+          for i in 1 2 3 4 5; do
+            git push && break
+            [ "$i" = 5 ] && exit 1
+            sleep $((i * 3))
+            git pull --rebase --no-edit origin main
+          done
           # 봇 커밋은 Pages 빌드를 다시 안 띄울 수 있어서 직접 요청
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
