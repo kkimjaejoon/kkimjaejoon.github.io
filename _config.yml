@@ -9,9 +9,9 @@ author: Kim Jae Joon
 url: https://kimjaejoon.work
 og_image: /assets/og-image.jpg
 filters:
-  - Commercial
-  - Music Video
   - Documentary
+  - Music Video
+  - Commercial
   - Narrative
 collections:
   works:

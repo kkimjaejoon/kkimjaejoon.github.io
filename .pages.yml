@@ -67,7 +67,7 @@ content:
         required: true
         description: 메인 필터에 쓰여요.
         options:
-          values: [Commercial, Music Video, Documentary, Narrative]
+          values: [Documentary, Music Video, Commercial, Narrative]
       - name: aspect
         label: 영상 비율
         type: string
