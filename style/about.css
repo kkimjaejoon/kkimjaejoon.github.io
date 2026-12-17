@@ -68,8 +68,13 @@
     grid-column: 2;
   }
 
+  /* ← Home은 사진 왼쪽 끝에 맞춰 맨 위 한 줄 전체 */
+  .about-container.has-photo > #home {
+    grid-column: 1 / -1;
+  }
+
   .about-container.has-photo .about-photo {
-    /* 사진 윗변을 본문 첫 줄에 맞춤 (← Home 줄은 오른쪽 위에만) */
+    /* 사진 윗변을 본문 첫 줄에 맞춤 */
     grid-column: 1;
     grid-row: 2 / span 2;
     align-self: start;
