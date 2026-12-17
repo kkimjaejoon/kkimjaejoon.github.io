@@ -1,6 +1,8 @@
 ---
 title: "Bonfire"
 artist: "CIFIKA"
+category: Live
+aspect: "2:1"
 year: 2024
 type: Live Performance
 role: Director, D.P., Editor

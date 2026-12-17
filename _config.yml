@@ -8,6 +8,29 @@ author: Kim Jae Joon
 url: https://kimjaejoon.work
 og_image: /assets/og-image.jpg
 
+# 메인 상단 이름 아래 한 줄
+role: Director & Cinematographer — Seoul
+
+# 메인 하단 문구
+tagline: Commercials, music videos & documentaries.
+intro: Directing, shooting and editing — from brand films to live sessions.
+
+# 메인 필터에 나오는 카테고리 (작품 파일의 category와 철자가 같아야 함)
+filters: [Commercial, Music Video, Documentary, Narrative, Live]
+
+# "Worked with" 목록
+collaborators:
+  - Sundae School
+  - Cadejo
+  - CIFIKA
+  - Car, the garden
+  - Jeongseosa
+  - Garzón Robie
+  - AYCHA
+
+# 작품 페이지에 보여줄 스틸 최대 장수 (작품 파일에서 stills: 9 처럼 따로 지정 가능)
+stills: 6
+
 email: info.kimjaejoon@gmail.com
 phone: +82 10-2644-9838
 instagram: kkimjaejoon

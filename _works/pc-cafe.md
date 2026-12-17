@@ -1,7 +1,8 @@
 ---
 title: "PC CAFE (Feat. CIFIKA)"
-short_title: "PC CAFE"
 artist: "Garzón Robie"
+category: Music Video
+aspect: "4:3"
 year: 2025
 type: Music Video
 role: Director, D.P., Editor

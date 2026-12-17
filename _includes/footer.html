@@ -1,21 +1,14 @@
-<footer class="footer">
-  <div id="about">
-    <a href="/about.html">
-      <p>KIM JAE JOON</p>
-      <p>Read More ⬈</p>
-    </a>
+<footer id="contact" class="site-footer">
+  {%- if include.home %}
+  <div class="footer-intro">
+    <p class="footer-tagline">{{ site.tagline }}</p>
+    <p class="footer-text">{{ site.intro }} <a href="/about.html">About →</a></p>
   </div>
-  <div id="contacts">
-    <div>
-      <a href="mailto:{{ site.email }}"
-        ><img class="white-icon" src="/assets/icons/mail-icon.png" alt="Email"
-      /></a>
-      <a
-        href="https://instagram.com/{{ site.instagram }}/"
-        target="_blank"
-        rel="noopener noreferrer"
-        ><img class="white-icon" src="/assets/icons/instagram-icon.png" alt="Instagram"
-      /></a>
-    </div>
+  {%- else %}
+  <p class="footer-tagline footer-tagline--small">Have a project in mind?</p>
+  {%- endif %}
+  <div class="footer-contacts">
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <a href="https://instagram.com/{{ site.instagram }}" target="_blank" rel="noopener noreferrer">Instagram @{{ site.instagram }}</a>
   </div>
 </footer>

@@ -32,7 +32,9 @@ assets/works/new-mv/
 ```markdown
 ---
 title: "작품 제목"
-artist: "아티스트"          # 없으면 줄 삭제 → "by ..." 안 붙음
+artist: "아티스트"          # 없으면 줄 삭제
+category: Music Video       # 메인 필터: Commercial / Music Video / Documentary / Narrative / Live
+aspect: "16:9"              # 영상 비율. 메인 카드·영상 플레이어·스틸이 모두 이 비율로 표시됨
 year: 2026
 type: Music Video
 role: Director, D.P., Editor
@@ -49,19 +51,23 @@ order: 1                     # 메인 그리드 순서 (작을수록 앞)
 
 | 항목 | 설명 |
 | --- | --- |
-| `short_title: "PC CAFE"` | 메인 그리드에 마우스 올렸을 때 보이는 제목을 따로 지정. 줄바꿈은 `<br />` |
-| `aspect: "4:3"` | 영상 비율이 16:9가 아닐 때 |
+| `client: "브랜드명"` | 광고 작업의 클라이언트 (작품 페이지 크레딧에 표시) |
+| `video_aspect: "16:9"` | 유튜브/비메오 플레이어 비율이 `aspect`(메인 카드 비율)와 다를 때 |
+| `stills: 9` | 작품 페이지 스틸 장수 (기본 6장, 파일 이름 순서) |
 | `hidden: true` | 메인 그리드에서 숨김 (페이지 주소는 살아있음) |
 | `sitemap: false` | 검색엔진 sitemap에서 제외 |
 
 순서를 바꾸려면 각 작품 파일의 `order` 숫자만 바꾸면 된다.
+메인은 한 줄에 놓인 작품들의 높이가 같아지는 배치라, 비율이 비슷한 작품끼리 이어지게 두면 더 보기 좋다.
+
+작품 페이지에 보일 스틸은 파일 이름 순서로 앞에서부터 6장. 보여줄 사진을 01~06으로, 나머지는 뒤 번호나 `_`로.
 
 ## 그 밖의 파일
 
-- 이메일·전화·인스타그램, 사이트 설명: `_config.yml`
+- 이름 아래 역할, 하단 문구, 필터 카테고리, Worked with 목록, 연락처: `_config.yml`
 - About 페이지 글: `about.html`
 - 디자인: `style/*.css`
-- 공통 HTML (head, footer, 영상 embed): `_includes/`
+- 공통 HTML (head, header, footer, 영상 embed): `_includes/`
 - 작품 페이지 틀: `_layouts/work.html`
 
 ## 로컬에서 미리보기 (선택)

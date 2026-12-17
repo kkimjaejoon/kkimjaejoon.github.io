@@ -1,0 +1,15 @@
+<header class="site-header">
+  {%- if include.home %}
+  <div class="site-id">
+    <h1 class="site-name">{{ site.title }}</h1>
+    <p class="site-role">{{ site.role }}</p>
+  </div>
+  {%- else %}
+  <a href="/" class="site-name site-name--small">{{ site.title }}</a>
+  {%- endif %}
+  <nav class="site-nav">
+    <a href="/#work">Work</a>
+    <a href="/about.html">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>

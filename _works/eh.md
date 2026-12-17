@@ -1,6 +1,8 @@
 ---
 title: "EH !"
 artist: "Jeongseosa"
+category: Music Video
+aspect: "5:3"
 year: 2025
 type: Music Video
 role: Producer, Director, D.P., Editor

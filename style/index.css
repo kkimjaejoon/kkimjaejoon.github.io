@@ -1,63 +1,130 @@
-body {
-  padding-bottom: 80px !important;
-}
-
-.grid-sizer,
-.grid-item {
-  width: 50%;
-}
-
-.grid-item {
-  float: left;
-}
-
-.grid-item video,
-.grid-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.grid-item video {
-  position: absolute;
-  top: 0;
-}
-
-.grid:after {
-  content: "";
-  display: block;
-  clear: both;
-}
-
-.grid-item a:hover {
-  color: inherit !important;
-}
-
-.item-title {
-  top: 0;
-  width: 100%;
-  position: absolute;
-  margin: 0;
+.works-head {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  margin-bottom: 28px;
+}
+
+.works-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid #3a3a3a;
+  background: transparent;
+  color: #d4d4d4;
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: #8f8f8f;
+}
+
+.filter.is-active {
+  background: #f2f2f2;
+  border-color: #f2f2f2;
+  color: #0a0a0a;
+}
+
+/* 한 줄의 카드 높이가 같아지는 배치 — 카드별 flex 값은 index.html에서 비율로 계산 */
+.works-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 48px 24px;
+}
+
+.works-filler {
+  flex: 999 1 0px;
+  height: 0;
+}
+
+.work-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.work-media {
+  width: 100%;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.work-media video {
+  display: block;
+  width: 100%;
   height: 100%;
-  justify-content: center;
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.34);
-  opacity: 0;
-  transition: opacity 0.3s;
-  font-size: clamp(2rem, 4vw, 4rem);
+  object-fit: cover;
 }
 
-@media (hover: hover) {
-  .item-title:hover {
-    opacity: 1;
-  }
+.work-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-@media screen and (max-width: 768px) {
-  /* 5 columns for larger screens */
-  .grid-sizer,
-  .grid-item {
-    width: 100%;
+.work-name {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.work-name span {
+  font-weight: 400;
+  color: #a3a3a3;
+}
+
+.work-meta {
+  font-size: 14px;
+  color: #8f8f8f;
+  line-height: 1.4;
+}
+
+.collaborators {
+  margin-top: 96px;
+  padding: 40px 0;
+  border-top: 1px solid #262626;
+  border-bottom: 1px solid #262626;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 48px;
+}
+
+.collaborators h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8f8f8f;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.collaborators p {
+  flex: 1 1 480px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.45;
+  color: #e5e5e5;
+}
+
+@media screen and (max-width: 600px) {
+  .work-card {
+    flex: 1 1 100% !important;
   }
 }

@@ -2,31 +2,78 @@
 layout: default
 title: Filmmaker Portfolio
 css: [index]
+home: true
 ---
-<div class="grid">
-  <div class="grid-sizer"></div>
+{%- assign works = site.works | where_exp: "w", "w.hidden != true" | sort: "order", "last" -%}
+<section id="work" class="works">
+  <div class="works-head">
+    <h2 class="works-title">Selected Work</h2>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+      {%- for cat in site.filters %}
+      {%- assign n = works | where: "category", cat | size %}
+      {%- if n > 0 %}
+      <button type="button" class="filter" data-filter="{{ cat | slugify }}" aria-pressed="false">{{ cat }}</button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
+
   {%- comment -%}
-    _works/ 폴더의 작품들을 order 숫자 순서대로 보여준다. (hidden: true 인 작품은 제외)
-  {%- endcomment -%}
-  {%- assign works = site.works | where_exp: "w", "w.hidden != true" | sort: "order", "last" -%}
-  {%- for w in works %}
-  {%- assign dir = "/assets/works/" | append: w.slug %}
-  <div class="grid-item">
-    <a href="{{ w.url }}">
-      <div>
-        <img src="{{ dir }}/snippet.jpg" alt="{{ w.title | escape }}" class="media" />
+    한 줄에 놓인 작품들의 높이가 같아지도록, 각 카드의 폭을 영상 비율(aspect)만큼 준다.
+  {%- endcomment %}
+  <div class="works-grid">
+    {%- for w in works %}
+    {%- include ratio.html aspect=w.aspect %}
+    {%- assign dir = "/assets/works/" | append: w.slug %}
+    {%- assign basis = ratio | times: 300 | round %}
+    <a
+      href="{{ w.url }}"
+      class="work-card"
+      data-category="{{ w.category | slugify }}"
+      style="flex: {{ ratio | round: 3 }} 1 {{ basis }}px"
+    >
+      <div class="work-media" style="aspect-ratio: {{ ratio_w }} / {{ ratio_h }}">
         <video
-          playsinline
-          autoplay
-          loop
-          muted
           src="{{ dir }}/snippet.mp4"
+          poster="{{ dir }}/snippet.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
           preload="metadata"
+          aria-label="{{ w.title | escape }}"
         ></video>
       </div>
-      <div class="item-title">{{ w.short_title | default: w.title }}</div>
+      <div class="work-caption">
+        <p class="work-name">{{ w.title }}{% if w.artist %} <span>{{ w.artist }}</span>{% endif %}</p>
+        <p class="work-meta">{{ w.type }} · {{ w.year }} · {{ w.role }}</p>
+      </div>
     </a>
+    {%- endfor %}
+    <div class="works-filler" aria-hidden="true"></div>
   </div>
-  {%- endfor %}
-</div>
-{% include masonry.html %}
+</section>
+
+{%- if site.collaborators %}
+<section class="collaborators">
+  <h2>Worked with</h2>
+  <p>{{ site.collaborators | join: " · " }}</p>
+</section>
+{%- endif %}
+
+<script>
+  document.querySelectorAll(".filter").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.dataset.filter;
+      document.querySelectorAll(".filter").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on);
+      });
+      document.querySelectorAll(".work-card").forEach(function (card) {
+        card.hidden = f !== "all" && card.dataset.category !== f;
+      });
+    });
+  });
+</script>

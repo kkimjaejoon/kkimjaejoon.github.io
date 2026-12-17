@@ -4,9 +4,14 @@
     {% include head.html %}
   </head>
   <body>
-    {{ content }}
-    {%- unless page.footer == false %}
-    {% include footer.html %}
-    {%- endunless %}
+    <div class="page">
+      {%- unless page.header == false %}
+      {% include header.html home=page.home %}
+      {%- endunless %}
+      {{ content }}
+      {%- unless page.footer == false %}
+      {% include footer.html home=page.home %}
+      {%- endunless %}
+    </div>
   </body>
 </html>
