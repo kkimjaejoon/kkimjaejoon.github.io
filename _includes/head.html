@@ -1,4 +1,13 @@
 <meta charset="UTF-8" />
+{%- if site.google_tag_id and site.google_tag_id != "" %}
+<!-- Google tag (방문자 통계) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id={{ site.google_tag_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+{%- endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {%- comment -%}
   검색·공유용 제목과 설명.
