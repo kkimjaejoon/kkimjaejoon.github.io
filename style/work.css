@@ -79,10 +79,170 @@
   gap: 12px;
 }
 
+.work-stills .still {
+  display: block;
+  cursor: zoom-in;
+}
+
 .work-stills img {
   display: block;
   width: 100%;
   object-fit: cover;
+  transition: opacity 0.2s ease;
+}
+
+.work-stills .still:hover img,
+.work-stills .still:focus-visible img {
+  opacity: 0.85;
+}
+
+/* Stills lightbox (assets/js/lightbox.js) */
+
+.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #050505;
+  color: #f2f2f2;
+  overscroll-behavior: contain;
+}
+
+.lightbox[open] {
+  animation: lightbox-in 0.2s ease;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox-figure {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 88px;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: opacity 0.15s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox-img.is-loading {
+  opacity: 0;
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a3a3a3;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+  color: #ff4b3a;
+}
+
+.lightbox-btn:focus {
+  outline: none;
+}
+
+.lightbox-btn:focus-visible {
+  outline: 1px solid #ff4b3a;
+  outline-offset: -8px;
+}
+
+.lightbox-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.lightbox-close {
+  top: 4px;
+  right: 4px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+.lightbox-prev svg,
+.lightbox-next svg {
+  width: 32px;
+  height: 32px;
+}
+
+.lightbox-count {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #8f8f8f;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media screen and (max-width: 600px) {
+  /* 모바일: 사진을 화면 가로 끝까지, 화살표는 숨기고 스와이프로 넘겨요. */
+  .lightbox-figure {
+    padding: 64px 0;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] { animation: none; }
+  .lightbox-img { transition: none; }
 }
 
 .work-pager {

@@ -48,7 +48,7 @@ layout: default
       {%- assign ext = f.extname | downcase -%}
       {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".gif" -%}
         {%- unless f.basename == "snippet" %}
-    <img src="{{ f.path }}" alt="{{ page.title | escape }} — still {{ f.basename }}" loading="lazy" style="aspect-ratio: {{ ratio_w }} / {{ ratio_h }}" />
+    <a class="still" href="{{ f.path }}" aria-label="View still {{ shown | plus: 1 }} larger"><img src="{{ f.path }}" alt="{{ page.title | escape }} — still {{ f.basename }}" loading="lazy" style="aspect-ratio: {{ ratio_w }} / {{ ratio_h }}" /></a>
           {%- assign shown = shown | plus: 1 -%}
         {%- endunless -%}
       {%- endif -%}
@@ -81,3 +81,4 @@ layout: default
     {%- endif %}
   </nav>
 </article>
+<script src="/assets/js/lightbox.js?v={{ site.time | date: '%s' }}" defer></script>
