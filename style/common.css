@@ -241,12 +241,20 @@ a:hover {
   font-size: 18px;
 }
 
-/* Europa Pictures disc replacing the last O of the name (home header) */
+/* Europa Pictures disc replacing the last O of the name (home header).
+   The real letter "O" stays in the HTML (search engines, copy/paste, screen
+   readers); it is made transparent and the disc is drawn on top of it. */
 .europa-o {
-  display: inline-block;
+  position: relative;
+  color: transparent;
+}
+.europa-o::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 0.76em;
   height: 0.76em;
-  margin: 0 0.01em;
-  vertical-align: baseline;
-  transform: translateY(0.035em);
+  transform: translate(-50%, -50%);
+  background: url("/assets/brand/europa-o.png") center / contain no-repeat;
 }
