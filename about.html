@@ -22,16 +22,16 @@ footer: false
     <div class="about-content">
       <p class="about-korean" lang="ko">
         김재준은 서울에서 활동하는 다큐멘터리 감독이자 필름메이커다.
-        다큐멘터리를 중심으로 뮤직비디오와 극영화까지 다양한 형식을 넘나들며,
-        장르와 형식의 경계를 허물고 이야기의 본질을 시각적으로 탐구하는 데
-        몰두하고 있다. 다만, 요리에서만큼은 퓨전을 별로 좋아하지 않는다.
+        뮤직비디오와 브랜드 필름까지 넘나들며,
+        현실은 허구처럼, 허구는 현실처럼 찍는다.
+        다만, 요리에서만큼은 퓨전을 별로 좋아하지 않는다.
       </p>
       <br />
       <p>
         Kim Jae Joon is a documentary filmmaker based in Seoul, South Korea.
-        Rooted in documentary and reaching into music videos and narratives,
-        he crosses genres and forms in pursuit of stories that speak through
-        visuals. He embraces creative hybridity in film - but when it comes to
+        Working across music videos and brand films as well, he shoots
+        the real like fiction, and fiction like the real.
+        He embraces creative hybridity in film - but when it comes to
         food, fusion is where he draws the line.
       </p>
       <div class="about-facts">
@@ -52,6 +52,16 @@ footer: false
           <h2>Selected Clients</h2>
           <p>Kia · Hyundai · Toss · Paradise Culture Foundation</p>
         </section>
+        {%- if site.company_name %}
+        <section class="about-company">
+          <h2>Production Company</h2>
+          <p>
+            <span class="about-company-mark" aria-hidden="true"></span>
+            <strong>{{ site.company_name }}</strong> <span lang="ko">({{ site.company_name_ko }})</span>
+            <span class="about-company-role">{{ site.company_role }} · <span lang="ko">{{ site.company_role_ko }}</span></span>
+          </p>
+        </section>
+        {%- endif %}
       </div>
     </div>
     <div class="about-contacts-container">

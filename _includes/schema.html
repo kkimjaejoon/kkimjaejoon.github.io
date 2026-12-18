@@ -28,15 +28,33 @@
       "email": {{ "mailto:" | append: site.email | jsonify }},
       "homeLocation": { "@type": "Place", "name": {{ site.location | jsonify }} },
       "knowsAbout": ["Documentary filmmaking", "Music video direction", "Brand films", "Cinematography", "Film editing"],
+      {%- if site.company_name %}
+      "worksFor": { "@id": {{ base | append: "/#organization" | jsonify }} },
+      {%- endif %}
       "sameAs": {{ same_as }}
     },
+    {%- if site.company_name %}
+    {
+      "@type": "Organization",
+      "@id": {{ base | append: "/#organization" | jsonify }},
+      "name": {{ site.company_name | jsonify }},
+      "alternateName": {{ site.company_name_ko | jsonify }},
+      "description": "Film production company based in Seoul, founded by Kim Jae Joon (김재준).",
+      "url": {{ base | append: "/" | jsonify }},
+      "logo": {{ "/assets/brand/europa-o.png" | absolute_url | jsonify }},
+      "email": {{ "mailto:" | append: site.email | jsonify }},
+      "address": { "@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR" },
+      "founder": { "@id": {{ person_id | jsonify }} }
+    },
+    {%- endif %}
     {
       "@type": "WebSite",
       "@id": {{ base | append: "/#website" | jsonify }},
       "url": {{ base | append: "/" | jsonify }},
       "name": {{ person_name | append: " " | append: site.name_ko | jsonify }},
       "inLanguage": ["en", "ko"],
-      "author": { "@id": {{ person_id | jsonify }} }
+      "author": { "@id": {{ person_id | jsonify }} }{% if site.company_name %},
+      "publisher": { "@id": {{ base | append: "/#organization" | jsonify }} }{% endif %}
     }
 {%- if page.home %}
   {%- include ordered-works.html %}

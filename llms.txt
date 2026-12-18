@@ -15,7 +15,9 @@ sitemap: false
 
 김재준은 서울에서 활동하는 다큐멘터리 감독이자 필름메이커다. 다큐멘터리를 중심으로 뮤직비디오, 라이브 세션, 브랜드 필름을 연출하며, 대부분의 작품에서 제작·연출·촬영·편집을 혼자 맡는다.
 
-- Website: {{ site.url }}/
+{% if site.company_name %}He runs {{ site.company_name }} ({{ site.company_name_ko }}), his own production company, as {{ site.company_role | downcase }}. 김재준은 {{ site.company_name_ko }}의 {{ site.company_role_ko }}다.
+
+{% endif %}- Website: {{ site.url }}/
 - About: {{ site.url }}/about.html
 - Email: {{ site.email }}
 - Instagram: https://www.instagram.com/{{ site.instagram }}/

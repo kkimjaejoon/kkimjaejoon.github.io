@@ -92,19 +92,25 @@
 .about-facts {
   display: flex;
   flex-direction: column;
-  gap: 1.4em;
+  gap: 1.6em;
   margin: 2.2em 0 2.4em;
   font-size: 0.7em;
   line-height: 1.6;
 }
 
+.about-facts section {
+  /* 항목 묶음마다 가는 선으로 구분 → 제목(라벨)이 한 단계 위로 보이게 */
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 0.9em;
+}
+
 .about-facts h2 {
-  font-size: 0.8em;
+  font-size: 0.72em;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.55;
-  margin: 0 0 0.5em;
+  opacity: 0.45;
+  margin: 0 0 0.9em;
 }
 
 .about-facts ul {
@@ -113,12 +119,21 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.6em;
+  gap: 0.9em;
 }
 
-.about-facts li span {
+.about-facts p {
+  margin: 0;
+}
+
+/* 작품명·회사명 아래 설명: 작게, 흐리게, 바로 붙여서 */
+.about-facts li span,
+.about-company-role {
   display: block;
-  opacity: 0.6;
+  font-size: 0.88em;
+  line-height: 1.45;
+  margin-top: 0.15em;
+  opacity: 0.55;
 }
 
 .about-facts a {
@@ -126,8 +141,25 @@
   text-underline-offset: 0.2em;
 }
 
+.about-company strong {
+  font-weight: 500;
+}
+
+.about-company-mark {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.4em;
+  vertical-align: -0.12em;
+  background: url("/assets/brand/europa-o.png") center / contain no-repeat;
+}
+
 .about-korean {
   font-family: "Noto Sans KR", sans-serif !important;
+  /* 영어 문단(1.2)과 눈으로 같은 줄간격. 한글은 글자 면이 꽉 차서
+     같은 1.2면 더 빽빽해 보여 조금 더 준다. 단어 중간 줄바꿈도 막음 */
+  line-height: 1.35;
+  word-break: keep-all;
 }
 
 @media screen and (max-width: 768px) {

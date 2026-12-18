@@ -72,6 +72,11 @@ instagram: kkimjaejoon
 name_ko: 김재준
 job_title: Documentary Filmmaker
 location: Seoul, South Korea
+# 개인사업자 프로덕션 (About 페이지 + 구조화 데이터에 쓰임). 비우면 숨겨요.
+company_name: Europa Pictures
+company_name_ko: 유로파 픽쳐스
+company_role: Founder & Director
+company_role_ko: 대표
 # 인스타그램 외 프로필 주소 (YouTube·Vimeo·IMDb 등). 검색엔진이 같은 사람으로 묶어줘요.
 same_as:
   - https://www.youtube.com/@kimjaejoon
