@@ -240,3 +240,13 @@ a:hover {
   gap: 10px;
   font-size: 18px;
 }
+
+/* Europa Pictures disc replacing the last O of the name (home header) */
+.europa-o {
+  display: inline-block;
+  width: 0.76em;
+  height: 0.76em;
+  margin: 0 0.01em;
+  vertical-align: baseline;
+  transform: translateY(0.035em);
+}

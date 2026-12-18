@@ -1,7 +1,9 @@
 <header class="site-header">
   {%- if include.home %}
   <div class="site-id">
-    <h1 class="site-name">{{ site.title }}</h1>
+    {%- assign t = site.title -%}
+    {%- assign o_at = t | size | minus: 2 -%}
+    <h1 class="site-name" aria-label="{{ t }}"><span aria-hidden="true">{{ t | slice: 0, o_at }}<img class="europa-o" src="/assets/brand/europa-o.png" alt="" width="160" height="160">{{ t | slice: -1, 1 }}</span></h1>
     <p class="site-role">{{ site.role }}</p>
   </div>
   {%- else %}
